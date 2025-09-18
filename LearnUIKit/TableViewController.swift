@@ -39,7 +39,7 @@ class TableViewController: UIViewController {
         let ok = UIAlertAction(title: "OK", style: .default) { _ in
             if let text = alert.textFields?.first?.text {
                 self.tasks.append(text)
-                self.tableView.reloadData()
+                self.tableView.insertRows(at: [IndexPath(row: self.tasks.count - 1, section: 0)], with: .automatic)
             }
         }
         
@@ -68,7 +68,7 @@ class TableViewController: UIViewController {
         let ok = UIAlertAction(title: "OK", style: .default) { _ in
             if let text = alert.textFields?.first?.text {
                 self.tasks[index.row] = text
-                self.tableView.reloadData()
+                self.tableView.reloadRows(at: [index], with: .automatic)
             }
         }
         
@@ -104,7 +104,7 @@ extension TableViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
         let delete = UIContextualAction(style: .destructive, title: "Delete") { action, view, success in
             self.tasks.remove(at: indexPath.row)
-            self.tableView.reloadData()
+            self.tableView.deleteRows(at: [indexPath], with: .automatic)
         }
         
         let edit = UIContextualAction(style: .normal, title: "Edit") { action, view, success in
