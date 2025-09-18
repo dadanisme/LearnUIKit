@@ -39,7 +39,7 @@ class ViewController: UIViewController {
     }
     
     @objc func buttonTapped() {
-        navigationController?.pushViewController(HomeViewController(), animated: true)
+        navigationController?.pushViewController(TableViewController(), animated: true)
     }
     
 }
