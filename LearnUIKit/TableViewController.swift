@@ -7,9 +7,22 @@
 
 import UIKit
 
+import SwiftUI
+
+// So this can be used in SwiftUI
+struct TableViewControllerRepresentable: UIViewControllerRepresentable {
+    func makeUIViewController(context: Context) -> TableViewController {
+        TableViewController()
+    }
+
+    func updateUIViewController(_ uiViewController: TableViewController, context: Context) {
+        // No update needed
+    }
+}
+
 class TableViewController: UIViewController {
     private var tasks = ["Eat", "Drink", "Sleep", "Code"]
-
+    
     private lazy var tableView: UITableView = {
         let tableView = UITableView(frame: CGRect(x: 0, y: 0, width: view.bounds.width, height: view.bounds.height), style: .insetGrouped)
         
@@ -19,7 +32,7 @@ class TableViewController: UIViewController {
         
         return tableView
     }()
-
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
