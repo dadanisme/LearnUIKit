@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import SwiftUI
 
 class ViewController: UIViewController {
     let label = UILabel()
@@ -39,7 +40,8 @@ class ViewController: UIViewController {
     }
     
     @objc func buttonTapped() {
-        navigationController?.pushViewController(TableViewController(), animated: true)
+//        navigationController?.pushViewController(TableViewController(), animated: true)
+        navigationController?.pushViewController(UIHostingController(rootView: SwiftUIView()), animated: true)
     }
     
 }
